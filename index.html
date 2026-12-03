@@ -142,7 +142,7 @@
   .gow p{margin:0; color:var(--g-muted);}
 
   /* ---------- trade recaps ---------- */
-  .trades-title{margin:34px 0 14px; font-size:22px;}
+  .trades-title{margin:30px 0 14px; font-size:22px;}
   .trade-side{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:6px 0;}
   .trade-side .gets{font-size:14.5px; color:var(--g-text);}
   .trade-side .grade{flex:none; font-size:20px; font-weight:800; color:var(--g-focus);}
@@ -372,12 +372,12 @@
       </div>
     </div>
 
-    <div class="matchups" id="matchups"></div>
-
     <div id="trades-wrap" style="display:none;">
-      <h3 class="trades-title">Trade Recaps</h3>
       <div class="matchups" id="trades"></div>
+      <h3 class="trades-title">Matchups</h3>
     </div>
+
+    <div class="matchups" id="matchups"></div>
   </section>
 
   <!-- ================= STANDINGS ================= -->
@@ -1357,12 +1357,36 @@
       } else {
         splitEl.style.display = "none";
       }
+    } else if((TRADES[currentWeek] || []).length){
+      var trs = TRADES[currentWeek];
+      document.getElementById("gotw-eyebrow").textContent = "Trade Recap Summary · Week "+currentWeek;
+      document.getElementById("gotw-tag").textContent = "“Report Card”";
+      document.getElementById("gotw-matchline").textContent = trs.length+" trade"+(trs.length===1?"":"s")+" graded by the commish";
+      document.getElementById("gotw-preview").textContent = tradeSummary(trs);
+      splitEl.style.display = "none";
     } else {
       document.getElementById("gotw-tag").textContent = "";
       document.getElementById("gotw-matchline").textContent = "";
       document.getElementById("gotw-preview").textContent = "Commish write-up pending.";
       splitEl.style.display = "none";
     }
+  }
+
+  // Builds the summary line from the graded sides (or uses a written summary if one is given)
+  function tradeSummary(trs){
+    if(trs.summary) return trs.summary;
+    var order = ["A+","A","A-","B+","B","B-","C+","C","C-","D+","D","D-","F"];
+    var sides = [], count = {};
+    trs.forEach(function(tr){ tr.sides.forEach(function(s){
+      sides.push(s); count[s.team] = (count[s.team]||0)+1;
+    }); });
+    sides.sort(function(a,b){ return order.indexOf(a.grade)-order.indexOf(b.grade); });
+    var best = sides[0], worst = sides[sides.length-1];
+    var busiest = Object.keys(count).filter(function(k){ return count[k]>1; }).map(teamName);
+    var out = "Best haul: "+teamName(best.team)+" ("+best.grade+") for "+best.gets+". "
+      + "Worst return: "+teamName(worst.team)+" ("+worst.grade+") for "+worst.gets+".";
+    if(busiest.length) out += " Most active: "+busiest.join(", ")+".";
+    return out;
   }
 
   function renderMatchups(){
