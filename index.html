@@ -141,6 +141,14 @@
   .gow .split div:last-child{background:#4d7896; color:var(--g-snow);}
   .gow p{margin:0; color:var(--g-muted);}
 
+  /* ---------- playoff countdown ---------- */
+  .countdown .cd-grid{display:flex; align-items:flex-start; justify-content:center; gap:clamp(8px,3vw,26px); padding:6px 0 2px;}
+  .countdown .cd-unit{text-align:center; min-width:clamp(52px,14vw,96px);}
+  .countdown .cd-num{font-family:var(--g-display); font-size:clamp(34px,9vw,64px); line-height:1; color:var(--g-focus); font-variant-numeric:tabular-nums;}
+  .countdown .cd-sep{font-family:var(--g-display); font-size:clamp(28px,7vw,52px); line-height:1; color:var(--g-label); opacity:.6;}
+  .countdown .cd-lbl{margin-top:8px; font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--g-label);}
+  .countdown .cd-done{font-family:var(--g-display); font-size:clamp(22px,5vw,34px); text-align:center; color:var(--g-text-strong);}
+
   /* ---------- trade recaps ---------- */
   .trades-title{margin:30px 0 14px; font-size:22px;}
   .trade-side{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:6px 0;}
@@ -382,6 +390,21 @@
 
   <!-- ================= STANDINGS ================= -->
   <section class="view" id="view-standings">
+    <div class="gow countdown" id="playoff-countdown">
+      <div class="bar"><div class="eyebrow">Playoffs approaching!</div><h3 id="cd-sub">Playoffs begin Week 15</h3></div>
+      <div class="body">
+        <div class="cd-grid" id="cd-grid">
+          <div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">Hrs</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl">Secs</div></div>
+        </div>
+      </div>
+    </div>
+
     <div class="eyebrow">Power Rankings · Through Week 12</div>
     <h2 class="title">Standings</h2>
     <p class="lede">Top 8 are playoff-bound as of this week. Bottom 6 drop into the Toilet Bowl, where the loser gets locked in a pitch-black room with a 300-piece puzzle and a headlamp. Start practicing your edge pieces now.</p>
@@ -569,6 +592,10 @@
     {id:"lewiscollier", name:"lewiscollier", managers:["Lewis Collier"], w:5,l:7, bracket:"toilet", rank:9, pts:1412.34},
     {id:"dotes18", name:"Dotes18", managers:["Alex Doty"], w:9,l:3, bracket:"playoff", rank:3, pts:1449.66, clinched:true}
   ];
+  // Playoff countdown on the Standings tab (Sleeper counts down to the start of Week 15)
+  var PLAYOFF_WEEK = 15;
+  var PLAYOFF_START = "2026-12-17T00:00:00-05:00";
+
   // clinched:true = mathematically locked into the top 8 (checked against every remaining result)
   var CURRENT_WEEK = 12; // last fully-scored week
   var UPCOMING_WEEK = 13;
@@ -1474,6 +1501,27 @@
     });
     document.getElementById("barchart-body").innerHTML = bars;
   }
+
+  // ---------------- render: playoff countdown ----------------
+  function tickCountdown(){
+    var left = new Date(PLAYOFF_START).getTime() - Date.now();
+    var el = document.getElementById("playoff-countdown");
+    if(!el) return;
+    if(left <= 0){
+      document.getElementById("cd-sub").textContent = "Week "+PLAYOFF_WEEK;
+      el.querySelector(".eyebrow").textContent = "Playoffs";
+      document.getElementById("cd-grid").innerHTML = '<div class="cd-done">The playoffs are here. Good luck, top 8.</div>';
+      return false;
+    }
+    var s = Math.floor(left/1000);
+    function pad(n){ return (n<10?"0":"")+n; }
+    document.getElementById("cd-d").textContent = Math.floor(s/86400);
+    document.getElementById("cd-h").textContent = pad(Math.floor(s%86400/3600));
+    document.getElementById("cd-m").textContent = pad(Math.floor(s%3600/60));
+    document.getElementById("cd-s").textContent = pad(s%60);
+    return true;
+  }
+  if(tickCountdown()){ var cdTimer = setInterval(function(){ if(!tickCountdown()) clearInterval(cdTimer); }, 1000); }
 
   // ---------------- render: ice tally ----------------
   function tallyFor(name){
