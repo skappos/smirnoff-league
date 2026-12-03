@@ -555,20 +555,21 @@
   // Records/points current through Week 12 (synced from Sleeper league 1394061072742227968)
   var TEAMS = [
     {id:"prospect-prodigies", name:"Guillermo's Gang", managers:["Xavi Fernandez","Sophia Jenkins"], w:6,l:6, bracket:"playoff", rank:7, pts:1465.98},
-    {id:"tony-romos-dd", name:"Tony Romo's DD", managers:["Caden Skinner"], w:9,l:3, bracket:"playoff", rank:1, pts:1676.94, commish:true},
+    {id:"tony-romos-dd", name:"Tony Romo's DD", managers:["Caden Skinner"], w:9,l:3, bracket:"playoff", rank:1, pts:1676.94, clinched:true, commish:true},
     {id:"harold", name:"Harold", managers:["Jackson Harrell"], w:7,l:5, bracket:"playoff", rank:5, pts:1448.10},
     {id:"tordongamsey", name:"TordonGamsey", managers:["Tori Giordano"], w:4,l:8, bracket:"toilet", rank:13, pts:1338.72},
     {id:"mclems-tight-ends", name:"MClem's Tight Ends", managers:["Maggie Clemens"], w:6,l:6, bracket:"playoff", rank:6, pts:1520.50},
     {id:"hobson336god", name:"Hob$on336god", managers:["Hobson Sherrill"], w:4,l:8, bracket:"toilet", rank:12, pts:1365.16},
-    {id:"kappocalypse", name:"The Kappocalypse", managers:["Sophie Kappos"], w:8,l:4, bracket:"playoff", rank:4, pts:1355.00},
+    {id:"kappocalypse", name:"The Kappocalypse", managers:["Sophie Kappos"], w:8,l:4, bracket:"playoff", rank:4, pts:1355.00, clinched:true},
     {id:"jaxsoff-dart", name:"Ice Bathers", managers:["John Moore"], w:3,l:9, bracket:"toilet", rank:14, pts:1330.40},
     {id:"natty-ice", name:"Natty Ice", managers:["Natalie Plude"], w:4,l:8, bracket:"toilet", rank:11, pts:1378.54},
     {id:"jonasty9", name:"1-16", managers:["Alex Jonas"], w:5,l:7, bracket:"toilet", rank:10, pts:1393.84},
     {id:"dom336god", name:"Dom336god", managers:["Dom Giordano"], w:5,l:7, bracket:"playoff", rank:8, pts:1590.34},
-    {id:"jlappp", name:"Jlappp", managers:["Jacob Lapham"], w:9,l:3, bracket:"playoff", rank:2, pts:1610.74},
+    {id:"jlappp", name:"Jlappp", managers:["Jacob Lapham"], w:9,l:3, bracket:"playoff", rank:2, pts:1610.74, clinched:true},
     {id:"lewiscollier", name:"lewiscollier", managers:["Lewis Collier"], w:5,l:7, bracket:"toilet", rank:9, pts:1412.34},
-    {id:"dotes18", name:"Dotes18", managers:["Alex Doty"], w:9,l:3, bracket:"playoff", rank:3, pts:1449.66}
+    {id:"dotes18", name:"Dotes18", managers:["Alex Doty"], w:9,l:3, bracket:"playoff", rank:3, pts:1449.66, clinched:true}
   ];
+  // clinched:true = mathematically locked into the top 8 (checked against every remaining result)
   var CURRENT_WEEK = 12; // last fully-scored week
   var UPCOMING_WEEK = 13;
   var UPCOMING_MATCHUPS = [ // pairings only — Week 13 hasn't been played yet
@@ -1452,7 +1453,7 @@
       }
       rows += '<tr class="'+(t.bracket==="toilet"?"toilet":"")+'">'
         + '<td class="rk">'+t.rank+'</td>'
-        + '<td class="team">'+esc(t.name)+(t.commish?' <span class="badge role">Commish</span>':'')+'<div class="mgr">'+esc(t.managers.join(" & "))+'</div></td>'
+        + '<td class="team">'+esc(t.name)+(t.commish?' <span class="badge role">Commish</span>':'')+(t.clinched?' <span class="badge win" title="Clinched a playoff spot">Clinched</span>':'')+'<div class="mgr">'+esc(t.managers.join(" & "))+'</div></td>'
         + '<td class="rec mono">'+t.w+'-'+t.l+'</td>'
         + '<td class="pts mono">'+t.pts.toFixed(2)+'</td>'
         + '</tr>';
