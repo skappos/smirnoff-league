@@ -171,6 +171,7 @@
   .badge{font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; border-radius:999px; padding:2px 8px;}
   .badge.win{background:rgb(143 227 255 / .18); color:var(--g-focus); border:1px solid rgb(143 227 255 / .4);}
   .badge.role{background:rgb(143 227 255 / .14); color:var(--g-focus); margin-left:6px;}
+  .clinch-check{display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; background:#22c55e; color:#fff; font-size:11px; font-weight:900; line-height:1; margin-left:6px; vertical-align:middle;}
   .mcard .recap{padding:16px 18px 18px;}
   .mcard .recap .blurb{margin-bottom:14px;}
   .mcard .recap .blurb:last-child{margin-bottom:0;}
@@ -1494,7 +1495,7 @@
       }
       rows += '<tr class="'+(t.bracket==="toilet"?"toilet":"")+'">'
         + '<td class="rk">'+t.rank+'</td>'
-        + '<td class="team">'+esc(t.name)+(t.commish?' <span class="badge role">Commish</span>':'')+(t.clinched?' <span class="badge win" title="Clinched a playoff spot">Clinched</span>':'')+'<div class="mgr">'+esc(t.managers.join(" & "))+'</div></td>'
+        + '<td class="team">'+esc(t.name)+(t.commish?' <span class="badge role">Commish</span>':'')+(t.clinched?'<span class="clinch-check" title="Clinched a playoff spot" aria-label="Clinched a playoff spot">&#10003;</span>':'')+'<div class="mgr">'+esc(t.managers.join(" & "))+'</div></td>'
         + '<td class="rec mono">'+t.w+'-'+t.l+'</td>'
         + '<td class="pts mono">'+t.pts.toFixed(2)+'</td>'
         + '</tr>';
