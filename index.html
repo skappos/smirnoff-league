@@ -406,7 +406,7 @@
       </div>
     </div>
 
-    <div class="eyebrow">Power Rankings · Through Week 12</div>
+    <div class="eyebrow">Power Rankings · Through Week 13</div>
     <h2 class="title">Standings</h2>
     <p class="lede">Top 8 are playoff-bound as of this week. Bottom 6 drop into the Toilet Bowl, where the loser gets locked in a pitch-black room with a 300-piece puzzle and a headlamp. Start practicing your edge pieces now.</p>
 
@@ -576,34 +576,34 @@
   }catch(e){ sb = null; }
 
   // ---------------- data ----------------
-  // Records/points current through Week 12 (synced from Sleeper league 1394061072742227968)
+  // Records/points current through Week 13 (synced from Sleeper league 1394061072742227968)
   var TEAMS = [
-    {id:"prospect-prodigies", name:"Guillermo's Gang", managers:["Xavi Fernandez","Sophia Jenkins"], w:6,l:6, bracket:"playoff", rank:7, pts:1465.98},
-    {id:"tony-romos-dd", name:"Tony Romo's DD", managers:["Caden Skinner"], w:9,l:3, bracket:"playoff", rank:1, pts:1676.94, clinched:true, commish:true},
-    {id:"harold", name:"Harold", managers:["Jackson Harrell"], w:7,l:5, bracket:"playoff", rank:5, pts:1448.10},
-    {id:"tordongamsey", name:"TordonGamsey", managers:["Tori Giordano"], w:4,l:8, bracket:"toilet", rank:13, pts:1338.72},
-    {id:"mclems-tight-ends", name:"MClem's Tight Ends", managers:["Maggie Clemens"], w:6,l:6, bracket:"playoff", rank:6, pts:1520.50},
-    {id:"hobson336god", name:"Hob$on336god", managers:["Hobson Sherrill"], w:4,l:8, bracket:"toilet", rank:12, pts:1365.16},
-    {id:"kappocalypse", name:"The Kappocalypse", managers:["Sophie Kappos"], w:8,l:4, bracket:"playoff", rank:4, pts:1355.00, clinched:true},
-    {id:"jaxsoff-dart", name:"Ice Bathers", managers:["John Moore"], w:3,l:9, bracket:"toilet", rank:14, pts:1330.40},
-    {id:"natty-ice", name:"Natty Ice", managers:["Natalie Plude"], w:4,l:8, bracket:"toilet", rank:11, pts:1378.54},
-    {id:"jonasty9", name:"1-16", managers:["Alex Jonas"], w:5,l:7, bracket:"toilet", rank:10, pts:1393.84},
-    {id:"dom336god", name:"Dom336god", managers:["Dom Giordano"], w:5,l:7, bracket:"playoff", rank:8, pts:1590.34},
-    {id:"jlappp", name:"Jlappp", managers:["Jacob Lapham"], w:9,l:3, bracket:"playoff", rank:2, pts:1610.74, clinched:true},
-    {id:"lewiscollier", name:"lewiscollier", managers:["Lewis Collier"], w:5,l:7, bracket:"toilet", rank:9, pts:1412.34},
-    {id:"dotes18", name:"Dotes18", managers:["Alex Doty"], w:9,l:3, bracket:"playoff", rank:3, pts:1449.66, clinched:true}
+    {id:"prospect-prodigies", name:"Guillermo's Gang", managers:["Xavi Fernandez","Sophia Jenkins"], w:6,l:7, bracket:"playoff", rank:8, pts:1594.54},
+    {id:"tony-romos-dd", name:"Tony Romo's DD", managers:["Caden Skinner"], w:10,l:3, bracket:"playoff", rank:1, pts:1824.76, clinched:true, commish:true},
+    {id:"harold", name:"Harold", managers:["Jackson Harrell"], w:7,l:6, bracket:"playoff", rank:6, pts:1550.16, clinched:true},
+    {id:"tordongamsey", name:"TordonGamsey", managers:["Tori Giordano"], w:5,l:8, bracket:"toilet", rank:12, pts:1472.34},
+    {id:"mclems-tight-ends", name:"MClem's Tight Ends", managers:["Maggie Clemens"], w:7,l:6, bracket:"playoff", rank:5, pts:1651.68, clinched:true},
+    {id:"hobson336god", name:"Hob$on336god", managers:["Hobson Sherrill"], w:5,l:8, bracket:"toilet", rank:11, pts:1491.76},
+    {id:"kappocalypse", name:"The Kappocalypse", managers:["Sophie Kappos"], w:8,l:5, bracket:"playoff", rank:4, pts:1461.72, clinched:true},
+    {id:"jaxsoff-dart", name:"Ice Bathers", managers:["John Moore"], w:4,l:9, bracket:"toilet", rank:14, pts:1436.42},
+    {id:"natty-ice", name:"Natty Ice", managers:["Natalie Plude"], w:4,l:9, bracket:"toilet", rank:13, pts:1471.06},
+    {id:"jonasty9", name:"1-16", managers:["Alex Jonas"], w:5,l:8, bracket:"toilet", rank:10, pts:1493.94},
+    {id:"dom336god", name:"Dom336god", managers:["Dom Giordano"], w:6,l:7, bracket:"playoff", rank:7, pts:1732.26},
+    {id:"jlappp", name:"Jlappp", managers:["Jacob Lapham"], w:10,l:3, bracket:"playoff", rank:2, pts:1754.30, clinched:true},
+    {id:"lewiscollier", name:"lewiscollier", managers:["Lewis Collier"], w:5,l:8, bracket:"toilet", rank:9, pts:1496.68},
+    {id:"dotes18", name:"Dotes18", managers:["Alex Doty"], w:9,l:4, bracket:"playoff", rank:3, pts:1526.40, clinched:true}
   ];
   // Playoff countdown on the Standings tab (Sleeper counts down to the start of Week 15)
   var PLAYOFF_WEEK = 15;
   var PLAYOFF_START = "2026-12-17T00:00:00-05:00";
 
   // clinched:true = mathematically locked into the top 8 (checked against every remaining result)
-  var CURRENT_WEEK = 12; // last fully-scored week
-  var UPCOMING_WEEK = 13;
-  var UPCOMING_MATCHUPS = [ // pairings only — Week 13 hasn't been played yet
-    ["kappocalypse","jlappp"], ["tordongamsey","lewiscollier"], ["dom336god","prospect-prodigies"],
-    ["hobson336god","harold"], ["tony-romos-dd","jonasty9"], ["dotes18","jaxsoff-dart"],
-    ["mclems-tight-ends","natty-ice"]
+  var CURRENT_WEEK = 13; // last fully-scored week
+  var UPCOMING_WEEK = 14;
+  var UPCOMING_MATCHUPS = [ // pairings only — Week 14 hasn't been played yet
+    ["tordongamsey","jlappp"], ["kappocalypse","dom336god"], ["hobson336god","lewiscollier"],
+    ["jonasty9","prospect-prodigies"], ["harold","jaxsoff-dart"], ["tony-romos-dd","natty-ice"],
+    ["dotes18","mclems-tight-ends"]
   ];
 
   // The marquee matchup Sophie picks each week, keyed by the week it's ANNOUNCED in
@@ -875,7 +875,14 @@
       rb:"Maggie is reeling at the wrong time, which is crazy to say with a team that has Gibbs and Josh Allen. When you look closer, Josh Allen hasn’t been Superman as of late, which has led to 2 straight L’s. Gibbs with 48 wasn’t enough and that should scare her. She’ll need to win 1 of 2 to most likely secure a playoff spot, and all eyes are on this team to see if the end of season collapse comes to fruition."},
     {week:12, a:"natty-ice", b:"jaxsoff-dart", sa:120.24, sb:144.54,
       ra:"Nat takes a tough L even with 120 points this week. Dak Prescott continues to fry opposing defenses and that’s about it. Heanty Jeanty is a guaranteed 10+, but she needs more from her 2nd pick. Allgeier has been a pleasant surprise, but watch out for Love to return this week or next to eat into touches. Playoffs are out of the picture, but at least she’s looking better than a few other GM’s as the toilet bowl approaches.",
-      rb:"John gets it done with an astounding 144 points this week, behind the backs of CJ Stroud, Smitty, and Jalen Coker! Even a stinker from Matthew Golden didn’t matter with the efforts from those stallions. A tough year for the Ice Bathers, but at least he can ride out the regular season on a high. While playoffs are out of the picture, John is eyeing to not get last place."}
+      rb:"John gets it done with an astounding 144 points this week, behind the backs of CJ Stroud, Smitty, and Jalen Coker! Even a stinker from Matthew Golden didn’t matter with the efforts from those stallions. A tough year for the Ice Bathers, but at least he can ride out the regular season on a high. While playoffs are out of the picture, John is eyeing to not get last place."},
+    {week:13, a:"kappocalypse", b:"jlappp", sa:106.72, sb:143.56, ra:"", rb:""},
+    {week:13, a:"tordongamsey", b:"lewiscollier", sa:133.62, sb:84.34, ra:"", rb:""},
+    {week:13, a:"dom336god", b:"prospect-prodigies", sa:141.92, sb:128.56, ra:"", rb:""},
+    {week:13, a:"hobson336god", b:"harold", sa:126.60, sb:102.06, ra:"", rb:""},
+    {week:13, a:"tony-romos-dd", b:"jonasty9", sa:147.82, sb:100.10, ra:"", rb:""},
+    {week:13, a:"dotes18", b:"jaxsoff-dart", sa:76.74, sb:106.02, ra:"", rb:""},
+    {week:13, a:"mclems-tight-ends", b:"natty-ice", sa:131.18, sb:92.52, ra:"", rb:""}
   ];
 
   // seed ices exactly as the Week 1 newsletter listed them (due 9/20)
@@ -955,7 +962,14 @@
     {id:"i75", who:"Jacob Lapham", week:"Week 12", reason:"Colston Loveland (-0.5 pt starter)", status:"owed"},
     {id:"i76", who:"Hobson Sherrill", week:"Week 12", reason:"Xavier Worthy (0-pt starter)", status:"owed"},
     {id:"i77", who:"Hobson Sherrill", week:"Week 12", reason:"Ashton Dulin (0-pt starter)", status:"owed"},
-    {id:"i78", who:"Tori Giordano", week:"Week 9", reason:"Late penalty (Week 9)", status:"owed"}
+    {id:"i78", who:"Tori Giordano", week:"Week 9", reason:"Late penalty (Week 9)", status:"owed"},
+    {id:"i79", who:"Alex Doty", week:"Week 13", reason:"Lowest-scoring team of the week (Week 13)", status:"owed"},
+    {id:"i80", who:"Natalie Plude", week:"Week 13", reason:"Ashton Jeanty (0-pt starter)", status:"owed"},
+    {id:"i81", who:"Natalie Plude", week:"Week 13", reason:"Breece Hall (0-pt starter)", status:"owed"},
+    {id:"i82", who:"Natalie Plude", week:"Week 13", reason:"Antonio Williams (0-pt starter)", status:"owed"},
+    {id:"i83", who:"Lewis Collier", week:"Week 13", reason:"Brian Thomas Jr. (0-pt starter)", status:"owed"},
+    {id:"i84", who:"Lewis Collier", week:"Week 13", reason:"Chimere Dike (0-pt starter)", status:"owed"},
+    {id:"i85", who:"John Moore", week:"Week 13", reason:"Cam Skattebo (0-pt starter)", status:"owed"}
   ];
 
   // season chug log — Sophie sends times after each newsletter, this gets updated to match.
@@ -1306,7 +1320,7 @@
 
   // ---------------- render: recaps ----------------
   var currentWeek = CURRENT_WEEK;
-  var weeksAvailable = [1,2,3,4,5,6,7,8,9,10,11,12];
+  var weeksAvailable = [1,2,3,4,5,6,7,8,9,10,11,12,13];
 
   // Trade recaps from the commish, keyed by the week they ran in the newsletter.
   // Each trade: sides [{team, gets, grade}], plus a short note.
